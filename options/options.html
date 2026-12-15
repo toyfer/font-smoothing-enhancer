@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Smoothing Enhancer Pro — 詳細設定</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔤 Font Smoothing Enhancer Pro</h1>
+      <p>詳細設定 — ローカル同梱フォント・6 書体対応・Web API 活用</p>
+    </header>
+
+    <section class="card">
+      <h2>フォントファミリー</h2>
+      <label class="option-row">
+        <span>置換フォント:</span>
+        <select id="fontFamilySelect">
+          <option value="IBM Plex Sans JP">IBM Plex Sans JP（同梱・推奨）</option>
+          <option value="Noto Sans JP">Noto Sans JP（同梱スタティック）</option>
+          <option value="Inter">Inter（欧文・バリアブル同梱）</option>
+          <option value="BIZ UDPGothic">BIZ UDPGothic（同梱）</option>
+          <option value="Meiryo">Meiryo（システム）</option>
+          <option value="Yu Gothic UI">Yu Gothic UI（システム）</option>
+        </select>
+      </label>
+      <p class="hint" id="fontTypeHint">同梱スタティック — weights 300 / 400 / 500 / 700（オフライン可）</p>
+      <div class="font-info-card" id="fontInfoCard">
+        <strong>IBM Plex Sans JP について</strong>
+        <p>IBM が設計したオープンソースの日本語サンセリフ。拡張に woff2 を同梱（日本語 300/400/500/700 + Latin）。Google Fonts CDN 不要でオフラインでも動作します。ウェイトは最寄りの同梱値にスナップされます。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>スムージングモード</h2>
+      <div class="mode-grid">
+        <label class="radio-card">
+          <input type="radio" name="mode" value="aggressive" />
+          <div class="radio-body">
+            <strong>🔥 強力モード</strong>
+            <p>最大限の改善。text-shadow、フォント置換、ウェイト調整、GPU アクセラレーションを全て適用。レイアウト崩れの可能性あり。</p>
+          </div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="mode" value="balanced" />
+          <div class="radio-body">
+            <strong>⚖️ バランスモード（推奨）</strong>
+            <p>text-shadow 控えめ、フォント置換あり、適度なウェイト調整。ほとんどのサイトで自然な見た目。</p>
+          </div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="mode" value="light" />
+          <div class="radio-body">
+            <strong>🌿 ライトモード</strong>
+            <p>アンチエイリアスと極薄 text-shadow のみ。ウェイト変更なし。レイアウト崩れを最小限に。</p>
+          </div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="mode" value="custom" />
+          <div class="radio-body">
+            <strong>🔧 カスタムモード</strong>
+            <p>アンチエイアス + text-rendering + ウェイト調整を適用。以下の詳細設定で各機能を個別に制御。</p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>フォントの太さ</h2>
+      <div class="slider-group">
+        <input type="range" id="weightSlider" min="300" max="700" step="10" value="450" />
+        <span id="weightDisplay">450</span>
+      </div>
+      <p class="hint">游ゴシックの細さが気になる場合は 450〜500 がおすすめ。スタティックフォント（IBM Plex Sans JP 等）では最も近い利用可能ウェイトにスナップされます。</p>
+    </section>
+
+    <section class="card">
+      <h2>Web API 機能</h2>
+
+      <label class="option-row">
+        <input type="checkbox" id="fontFaceAPI" checked />
+        <div>
+          <strong>FontFace API（CSS Font Loading API）</strong>
+          <p>JavaScript の <code>new FontFace()</code> でフォントを動的にロードし、<code>document.fonts.add()</code> で FontFaceSet に登録。バリアブルフォントは単一 URL でロード、スタティックフォントは CSS @import でフォールバック。</p>
+        </div>
+      </label>
+
+      <label class="option-row">
+        <input type="checkbox" id="variableFont" checked />
+        <div>
+          <strong>バリアブルフォント（font-variation-settings）</strong>
+          <p>OpenType のバリアブルフォント軸（wght, wdth, opsz）を直接制御。Noto Sans JP / Inter のみ有効。IBM Plex Sans JP はスタティックフォントのため、最も近いウェイトにスナップ。</p>
+        </div>
+      </label>
+
+      <label class="option-row">
+        <input type="checkbox" id="canvasPatch" checked />
+        <div>
+          <strong>Canvas API パッチ</strong>
+          <p><code>CanvasRenderingContext2D.prototype.fillText</code> を上書きし、<code>textRendering = "optimizeLegibility"</code> と <code>imageSmoothingQuality = "high"</code> を強制設定。Canvas 内テキストのアンチエイアス品質を改善。</p>
+        </div>
+      </label>
+
+      <label class="option-row">
+        <input type="checkbox" id="fontSettingsAPI" />
+        <div>
+          <strong>chrome.fontSettings（システム書体のみ）</strong>
+          <p>Chrome 拡張機能専用 API。ブラウザ全体の汎用フォントファミリ（standard, sansserif, serif, fixed）を対象スクリプト（Jpan, Latin）単位で変更。全タブに即座に反映されるが、他のフォント設定拡張機能と競合する場合あり。</p>
+        </div>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>バリアブルフォント軸の詳細</h2>
+      <p class="hint" id="varFontNote">バリアブルフォント選択時に有効（IBM Plex Sans JP は static のため無効）</p>
+
+      <div class="slider-group">
+        <input type="range" id="fontWeightAxis" min="100" max="900" step="10" value="450" />
+        <span id="fontWeightAxisDisplay">450</span>
+      </div>
+      <p class="hint"><code>wght</code> — ウェイト軸（100=Thin 〜 900=Black）。バリアブルフォントのみ連続制御可能</p>
+
+      <div class="slider-group">
+        <input type="range" id="fontStretch" min="75" max="125" step="5" value="100" />
+        <span id="fontStretchDisplay">100</span>
+      </div>
+      <p class="hint"><code>wdth</code> — 幅軸（75=Condensed 〜 125=Expanded）。100=Normal</p>
+
+      <div class="slider-group">
+        <input type="range" id="letterSpacing" min="-1" max="2" step="0.1" value="0" />
+        <span id="letterSpacingDisplay">0.0</span>
+      </div>
+      <p class="hint">letter-spacing — 文字間の余白（px）。全フォントで有効</p>
+
+      <label class="option-row">
+        <input type="checkbox" id="opticalSizing" checked />
+        <div>
+          <strong>font-optical-sizing: auto</strong>
+          <p>フォントサイズに応じて最適な光学サイズバリアントを自動選択。Inter で有効。小さいサイズでは最適化された字形、大きいサイズでは詳細な字形を使用。</p>
+        </div>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>フォント置換設定</h2>
+      <label class="option-row">
+        <input type="checkbox" id="replaceFonts" checked />
+        <div>
+          <strong>フォント自動置換</strong>
+          <p>MS ゴシック、游ゴシック、MS Pゴシックなどを指定のモダンフォントに置き換えます。</p>
+        </div>
+      </label>
+      <label class="option-row">
+        <input type="checkbox" id="strokeEnabled" />
+        <div>
+          <strong>極細ストローク補正</strong>
+          <p>極端に細いフォントに <code>-webkit-text-stroke: 0.15px</code> を適用して視認性を改善。過剰適用に注意。</p>
+        </div>
+      </label>
+      <label class="option-row">
+        <input type="checkbox" id="gpuRasterization" checked />
+        <div>
+          <strong>GPU ラスタライゼーション</strong>
+          <p><code>transform: translateZ(0)</code> で GPU レイヤーを作成し、サブピクセル配置精度を向上。ハードウェアアクセラレーション有効時に効果的。</p>
+        </div>
+      </label>
+      <label class="option-row">
+        <span>text-shadow 強度:</span>
+        <select id="textShadowStrength">
+          <option value="none">なし</option>
+          <option value="light">ライト（推奨）</option>
+          <option value="medium">ミディアム</option>
+          <option value="strong">ストロング</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>除外サイト管理</h2>
+      <div class="exclude-input-row">
+        <input type="text" id="excludeInput" placeholder="例: example.com または *.example.com" />
+        <button id="addExcludeBtn">追加</button>
+      </div>
+      <ul id="excludeList"></ul>
+      <p class="hint">ワイルドカード（*.example.com）でサブドメイン全体を除外できます。</p>
+    </section>
+
+    <section class="card">
+      <h2>対応フォント一覧</h2>
+      <table class="font-table">
+        <thead>
+          <tr>
+            <th>フォント名</th>
+            <th>種類</th>
+            <th>ウェイト</th>
+            <th>バリアブル</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>IBM Plex Sans JP</td>
+            <td>Web（Google Fonts）</td>
+            <td>100, 200, 300, 400, 500, 600, 700</td>
+            <td>❌</td>
+          </tr>
+          <tr>
+            <td>Noto Sans JP</td>
+            <td>Web（Google Fonts）</td>
+            <td>100 〜 900 連続</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>Inter</td>
+            <td>Web（Google Fonts）</td>
+            <td>100 〜 900 連続</td>
+            <td>✅（opsz 対応）</td>
+          </tr>
+          <tr>
+            <td>BIZ UDPGothic</td>
+            <td>Web（Google Fonts）</td>
+            <td>400, 700</td>
+            <td>❌</td>
+          </tr>
+          <tr>
+            <td>Meiryo</td>
+            <td>システム</td>
+            <td>400, 700</td>
+            <td>❌</td>
+          </tr>
+          <tr>
+            <td>Yu Gothic UI</td>
+            <td>システム</td>
+            <td>400, 700</td>
+            <td>❌</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>技術解説 — 実装した Web API 仕様</h2>
+      <div class="api-info">
+        <div class="api-card">
+          <strong>📋 CSS Font Loading API（FontFace / FontFaceSet）</strong>
+          <p>JavaScript からフォントのロードを制御する Web API。<code>new FontFace(family, source, descriptors)</code> でフォントオブジェクトを作成、<code>font.load()</code> で非同期ロード、<code>document.fonts.add(font)</code> で FontFaceSet に登録。<code>document.fonts.check()</code> はフォントがレンダリング可能かを boolean で返す。<code>document.fonts.ready</code> は全フォントのロード完了を Promise で返す。バリアブルフォントは単一 URL で全ウェイトをロード可能。スタティックフォント（IBM Plex Sans JP）は CSS @import でロード。</p>
+        </div>
+        <div class="api-card">
+          <strong>📋 font-variation-settings（OpenType Variable Fonts）</strong>
+          <p>CSS プロパティ。4文字の軸タグ + 数値でバリアブルフォントの軸を制御。<code>wght</code>（太さ 1-1000）、<code>wdth</code>（幅）、<code>opsz</code>（光学サイズ）、<code>ital</code>（イタリック）、<code>slnt</code>（スラント）の5つの登録軸。バリアブルフォント（Noto Sans JP, Inter）のみ有効。スタティックフォント（IBM Plex Sans JP, BIZ UDPGothic）では最も近い利用可能ウェイトにスナップ。Chrome 62+ でサポート。</p>
+        </div>
+        <div class="api-card">
+          <strong>📋 CanvasRenderingContext2D.textRendering</strong>
+          <p>Canvas API のプロパティ。<code>"optimizeLegibility"</code>（カーニング・合字を有効化）、<code>"optimizeSpeed"</code>（高速化・アンチエイアス無効）、<code>"geometricPrecision"</code>（幾何精度優先）から選択。Chrome 99+ で実装。デフォルトは <code>"auto"</code>。拡張機能からプロトタイプパッチで強制設定。</p>
+        </div>
+        <div class="api-card">
+          <strong>📋 chrome.fontSettings（システム書体のみ）（Chrome 拡張機能専用）</strong>
+          <p><code>chrome.fontSettings.setFont({ genericFamily, script, fontId })</code> でブラウザレベルのフォント設定を変更。対象: standard / sansserif / serif / fixed / cursive / fantasy。スクリプト: Jpan / Zyyy / Latn / Hant 等。全タブ・全ウィンドウに即座に反映。</p>
+        </div>
+        <p class="warning">⚠️ Chrome のレンダリングエンジン（Skia + DirectWrite）自体を拡張機能から変更することはできません。これらの Web API は CSS / JavaScript レイヤーでの最適化であり、システムレベルのアンチエイアス（ClearType / FreeType / MacType）とは異なります。根本的な改善には Chrome の起動フラグ（--font-render-hinting=none 等）や MacType の併用を推奨します。</p>
+      </div>
+    </section>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

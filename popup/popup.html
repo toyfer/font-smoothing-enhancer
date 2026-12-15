@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Smoothing Enhancer Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔤 Font Smoothing Enhancer Pro</h1>
+      <label class="toggle-switch">
+        <input type="checkbox" id="enabledToggle" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </header>
+
+    <div id="excludedBanner" class="banner hidden">
+      ⚠️ このサイトは除外リストにあります
+    </div>
+
+    <section>
+      <h2>フォントファミリー</h2>
+      <select id="fontFamilySelect">
+        <option value="IBM Plex Sans JP">IBM Plex Sans JP（同梱・推奨）</option>
+        <option value="Noto Sans JP">Noto Sans JP（同梱）</option>
+        <option value="Inter">Inter（欧文・バリアブル同梱）</option>
+        <option value="BIZ UDPGothic">BIZ UDPGothic（同梱）</option>
+        <option value="Meiryo">Meiryo（システム）</option>
+        <option value="Yu Gothic UI">Yu Gothic UI（システム）</option>
+      </select>
+      <p class="hint" id="fontTypeHint">同梱スタティック — weights 300 / 400 / 500 / 700</p>
+    </section>
+
+    <section>
+      <h2>スムージングモード</h2>
+      <div class="mode-grid">
+        <button class="mode-btn" data-mode="aggressive">
+          <span class="mode-icon">🔥</span>
+          <span class="mode-label">強力</span>
+          <span class="mode-desc">最大改善</span>
+        </button>
+        <button class="mode-btn" data-mode="balanced">
+          <span class="mode-icon">⚖️</span>
+          <span class="mode-label">バランス</span>
+          <span class="mode-desc">推奨</span>
+        </button>
+        <button class="mode-btn" data-mode="light">
+          <span class="mode-icon">🌿</span>
+          <span class="mode-label">ライト</span>
+          <span class="mode-desc">最小限</span>
+        </button>
+        <button class="mode-btn" data-mode="custom">
+          <span class="mode-icon">🔧</span>
+          <span class="mode-label">カスタム</span>
+          <span class="mode-desc">詳細設定</span>
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <h2>基本設定</h2>
+      <div class="slider-group">
+        <label>フォントの太さ: <span id="weightValue">450</span></label>
+        <input type="range" id="weightSlider" min="300" max="700" step="10" value="450" />
+      </div>
+
+      <label class="option-row">
+        <input type="checkbox" id="replaceFonts" checked />
+        <span>フォント自動置換</span>
+        <small>MSゴシック/游ゴシック → 選択フォント</small>
+      </label>
+      <label class="option-row">
+        <input type="checkbox" id="strokeEnabled" />
+        <span>極細ストローク補正</span>
+        <small>極端に細いフォントの視認性を改善</small>
+      </label>
+      <label class="option-row">
+        <input type="checkbox" id="gpuRasterization" checked />
+        <span>GPU ラスタライズ</span>
+        <small>サブピクセル配置を改善</small>
+      </label>
+    </section>
+
+    <section>
+      <h2>Web API 機能</h2>
+      <label class="option-row">
+        <input type="checkbox" id="fontFaceAPI" checked />
+        <span>FontFace API</span>
+        <small>JavaScript でフォントを動的ロード</small>
+      </label>
+      <label class="option-row">
+        <input type="checkbox" id="variableFont" checked />
+        <span>バリアブルフォント</span>
+        <small>font-variation-settings で軸を制御</small>
+      </label>
+      <label class="option-row">
+        <input type="checkbox" id="canvasPatch" checked />
+        <span>Canvas API パッチ</span>
+        <small>textRendering を最適化</small>
+      </label>
+      <label class="option-row">
+        <input type="checkbox" id="fontSettingsAPI" />
+        <span>chrome.fontSettings（システム書体のみ）</span>
+        <small>システムフォント選択時のみ（Meiryo / Yu Gothic UI）</small>
+      </label>
+    </section>
+
+    <section>
+      <h2>バリアブルフォント軸</h2>
+      <p class="hint" id="varFontNote">Inter 選択時に有効（日本語同梱フォントは static のため軸制御無効）</p>
+      <div class="slider-group">
+        <label>wght (太さ): <span id="fontWeightAxisValue">450</span></label>
+        <input type="range" id="fontWeightAxis" min="100" max="900" step="10" value="450" />
+      </div>
+      <div class="slider-group">
+        <label>wdth (幅): <span id="fontStretchValue">100</span>%</label>
+        <input type="range" id="fontStretch" min="75" max="125" step="5" value="100" />
+      </div>
+      <div class="slider-group">
+        <label>letter-spacing: <span id="letterSpacingValue">0.0</span>px</label>
+        <input type="range" id="letterSpacing" min="-1" max="2" step="0.1" value="0" />
+      </div>
+      <label class="option-row">
+        <input type="checkbox" id="opticalSizing" checked />
+        <span>font-optical-sizing: auto</span>
+        <small>サイズに応じた最適な字形を選択</small>
+      </label>
+    </section>
+
+    <section>
+      <h2>text-shadow 強度</h2>
+      <select id="textShadowStrength">
+        <option value="none">なし</option>
+        <option value="light">ライト (推奨)</option>
+        <option value="medium">ミディアム</option>
+        <option value="strong">ストロング</option>
+      </select>
+    </section>
+
+    <section>
+      <button id="excludeSiteBtn" class="secondary-btn">
+        <span id="excludeBtnText">🔇 このサイトで無効にする</span>
+      </button>
+    </section>
+
+    <footer>
+      <button id="openOptions" class="link-btn">⚙️ 詳細設定を開く</button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
