@@ -38,31 +38,31 @@
       <div class="mode-grid">
         <label class="radio-card">
           <input type="radio" name="mode" value="aggressive" />
-          <div class="radio-body">
+          <span class="radio-body">
             <strong>🔥 強力モード</strong>
-            <p>最大限の改善。text-shadow、フォント置換、ウェイト調整、GPU アクセラレーションを全て適用。レイアウト崩れの可能性あり。</p>
-          </div>
+            <span class="radio-desc">最大限の改善。text-shadow、フォント置換、ウェイト調整、GPU アクセラレーションを全て適用。レイアウト崩れの可能性あり。</span>
+          </span>
         </label>
         <label class="radio-card">
           <input type="radio" name="mode" value="balanced" />
-          <div class="radio-body">
+          <span class="radio-body">
             <strong>⚖️ バランスモード（推奨）</strong>
-            <p>text-shadow 控えめ、フォント置換あり、適度なウェイト調整。ほとんどのサイトで自然な見た目。</p>
-          </div>
+            <span class="radio-desc">text-shadow 控えめ、フォント置換あり、適度なウェイト調整。ほとんどのサイトで自然な見た目。</span>
+          </span>
         </label>
         <label class="radio-card">
           <input type="radio" name="mode" value="light" />
-          <div class="radio-body">
+          <span class="radio-body">
             <strong>🌿 ライトモード</strong>
-            <p>アンチエイリアスと極薄 text-shadow のみ。ウェイト変更なし。レイアウト崩れを最小限に。</p>
-          </div>
+            <span class="radio-desc">アンチエイリアスと極薄 text-shadow のみ。ウェイト変更なし。レイアウト崩れを最小限に。</span>
+          </span>
         </label>
         <label class="radio-card">
           <input type="radio" name="mode" value="custom" />
-          <div class="radio-body">
+          <span class="radio-body">
             <strong>🔧 カスタムモード</strong>
-            <p>アンチエイアス + text-rendering + ウェイト調整を適用。以下の詳細設定で各機能を個別に制御。</p>
-          </div>
+            <span class="radio-desc">アンチエイアス + text-rendering + ウェイト調整を適用。以下の詳細設定で各機能を個別に制御。</span>
+          </span>
         </label>
       </div>
     </section>
@@ -81,34 +81,34 @@
 
       <label class="option-row">
         <input type="checkbox" id="fontFaceAPI" checked />
-        <div>
+        <span class="option-body">
           <strong>FontFace API（CSS Font Loading API）</strong>
-          <p>JavaScript の <code>new FontFace()</code> でフォントを動的にロードし、<code>document.fonts.add()</code> で FontFaceSet に登録。バリアブルフォントは単一 URL でロード、スタティックフォントは CSS @import でフォールバック。</p>
-        </div>
+          <span class="option-desc">JavaScript の <code>new FontFace()</code> でフォントを動的にロードし、<code>document.fonts.add()</code> で FontFaceSet に登録。バリアブルフォントは単一 URL でロード、スタティックフォントもウェイト別にロードし、失敗時は <code>@font-face</code> の style 注入にフォールバック。</span>
+        </span>
       </label>
 
       <label class="option-row">
         <input type="checkbox" id="variableFont" checked />
-        <div>
+        <span class="option-body">
           <strong>バリアブルフォント（font-variation-settings）</strong>
-          <p>OpenType のバリアブルフォント軸（wght, wdth, opsz）を直接制御。Noto Sans JP / Inter のみ有効。IBM Plex Sans JP はスタティックフォントのため、最も近いウェイトにスナップ。</p>
-        </div>
+          <span class="option-desc">OpenType のバリアブルフォント軸（wght, wdth, opsz）を直接制御。Noto Sans JP / Inter のみ有効。IBM Plex Sans JP はスタティックフォントのため、最も近いウェイトにスナップ。</span>
+        </span>
       </label>
 
       <label class="option-row">
         <input type="checkbox" id="canvasPatch" checked />
-        <div>
+        <span class="option-body">
           <strong>Canvas API パッチ</strong>
-          <p><code>CanvasRenderingContext2D.prototype.fillText</code> を上書きし、<code>textRendering = "optimizeLegibility"</code> と <code>imageSmoothingQuality = "high"</code> を強制設定。Canvas 内テキストのアンチエイアス品質を改善。</p>
-        </div>
+          <span class="option-desc"><code>CanvasRenderingContext2D.prototype.fillText</code> を上書きし、<code>textRendering = "optimizeLegibility"</code> と <code>imageSmoothingQuality = "high"</code> を強制設定。Canvas 内テキストのアンチエイアス品質を改善。</span>
+        </span>
       </label>
 
       <label class="option-row">
         <input type="checkbox" id="fontSettingsAPI" />
-        <div>
+        <span class="option-body">
           <strong>chrome.fontSettings（システム書体のみ）</strong>
-          <p>Chrome 拡張機能専用 API。ブラウザ全体の汎用フォントファミリ（standard, sansserif, serif, fixed）を対象スクリプト（Jpan, Latin）単位で変更。全タブに即座に反映されるが、他のフォント設定拡張機能と競合する場合あり。</p>
-        </div>
+          <span class="option-desc">Chrome 拡張機能専用 API。ブラウザ全体の汎用フォントファミリ（standard, sansserif, serif, fixed）を対象スクリプト（Jpan, Latin）単位で変更。全タブに即座に反映されるが、他のフォント設定拡張機能と競合する場合あり。</span>
+        </span>
       </label>
     </section>
 
@@ -136,10 +136,10 @@
 
       <label class="option-row">
         <input type="checkbox" id="opticalSizing" checked />
-        <div>
+        <span class="option-body">
           <strong>font-optical-sizing: auto</strong>
-          <p>フォントサイズに応じて最適な光学サイズバリアントを自動選択。Inter で有効。小さいサイズでは最適化された字形、大きいサイズでは詳細な字形を使用。</p>
-        </div>
+          <span class="option-desc">フォントサイズに応じて最適な光学サイズバリアントを自動選択。Inter で有効。小さいサイズでは最適化された字形、大きいサイズでは詳細な字形を使用。</span>
+        </span>
       </label>
     </section>
 
@@ -147,24 +147,24 @@
       <h2>フォント置換設定</h2>
       <label class="option-row">
         <input type="checkbox" id="replaceFonts" checked />
-        <div>
+        <span class="option-body">
           <strong>フォント自動置換</strong>
-          <p>MS ゴシック、游ゴシック、MS Pゴシックなどを指定のモダンフォントに置き換えます。</p>
-        </div>
+          <span class="option-desc">MS ゴシック、游ゴシック、MS Pゴシックなどを指定のモダンフォントに置き換えます。</span>
+        </span>
       </label>
       <label class="option-row">
         <input type="checkbox" id="strokeEnabled" />
-        <div>
+        <span class="option-body">
           <strong>極細ストローク補正</strong>
-          <p>極端に細いフォントに <code>-webkit-text-stroke: 0.15px</code> を適用して視認性を改善。過剰適用に注意。</p>
-        </div>
+          <span class="option-desc">極端に細いフォントに <code>-webkit-text-stroke: 0.15px</code> を適用して視認性を改善。過剰適用に注意。</span>
+        </span>
       </label>
       <label class="option-row">
         <input type="checkbox" id="gpuRasterization" checked />
-        <div>
+        <span class="option-body">
           <strong>GPU ラスタライゼーション</strong>
-          <p><code>transform: translateZ(0)</code> で GPU レイヤーを作成し、サブピクセル配置精度を向上。ハードウェアアクセラレーション有効時に効果的。</p>
-        </div>
+          <span class="option-desc"><code>transform: translateZ(0)</code> で GPU レイヤーを作成し、サブピクセル配置精度を向上。ハードウェアアクセラレーション有効時に効果的。</span>
+        </span>
       </label>
       <label class="option-row">
         <span>text-shadow 強度:</span>
@@ -244,7 +244,7 @@
       <div class="api-info">
         <div class="api-card">
           <strong>📋 CSS Font Loading API（FontFace / FontFaceSet）</strong>
-          <p>JavaScript からフォントのロードを制御する Web API。<code>new FontFace(family, source, descriptors)</code> でフォントオブジェクトを作成、<code>font.load()</code> で非同期ロード、<code>document.fonts.add(font)</code> で FontFaceSet に登録。<code>document.fonts.check()</code> はフォントがレンダリング可能かを boolean で返す。<code>document.fonts.ready</code> は全フォントのロード完了を Promise で返す。バリアブルフォントは単一 URL で全ウェイトをロード可能。スタティックフォント（IBM Plex Sans JP）は CSS @import でロード。</p>
+          <p>JavaScript からフォントのロードを制御する Web API。<code>new FontFace(family, source, descriptors)</code> でフォントオブジェクトを作成、<code>font.load()</code> で非同期ロード、<code>document.fonts.add(font)</code> で FontFaceSet に登録。<code>document.fonts.check()</code> はフォントがレンダリング可能かを boolean で返す。<code>document.fonts.ready</code> は全フォントのロード完了を Promise で返す。バリアブルフォントは単一 URL で全ウェイトをロード可能。スタティックフォント（IBM Plex Sans JP）はウェイト別の <code>@font-face</code> を style として注入してロード（FontFace API のフォールバックも同じ経路）。</p>
         </div>
         <div class="api-card">
           <strong>📋 font-variation-settings（OpenType Variable Fonts）</strong>

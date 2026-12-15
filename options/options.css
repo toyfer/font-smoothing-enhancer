@@ -84,7 +84,8 @@ header p {
   font-size: 14px;
   margin-bottom: 2px;
 }
-.radio-body p {
+.radio-body .radio-desc {
+  display: block;
   color: #64748b;
   font-size: 12px;
   line-height: 1.5;
@@ -150,7 +151,8 @@ header p {
   color: #1e293b;
   font-size: 13px;
 }
-.option-row p {
+.option-row .option-desc {
+  display: block;
   color: #64748b;
   font-size: 12px;
   line-height: 1.4;
